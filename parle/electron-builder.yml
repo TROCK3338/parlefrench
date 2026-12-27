@@ -1,0 +1,51 @@
+appId: life.amansinghal.parlefrench
+productName: ParleFrench
+copyright: Copyright © 2026 ParleFrench
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - out/**/*
+  - package.json
+
+publish:
+  - provider: github
+    owner: TROCK3338
+    repo: parlefrench
+    releaseType: release
+
+mac:
+  category: public.app-category.education
+  icon: build/icon.icns
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+
+dmg:
+  title: "${productName} ${version}"
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+linux:
+  icon: build/icon.png
+  category: Education
+  target:
+    - target: AppImage
+      arch:
+        - x64

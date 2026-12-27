@@ -1,0 +1,37 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - if command -v nvm >/dev/null 2>&1; then nvm install 22 && nvm use 22; fi
+        - node -v
+        - (cd website && npm ci --no-audit --no-fund)
+        - (cd parle && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --no-audit --no-fund)
+    build:
+      commands:
+        - (cd website && npm run build)
+        - (cd parle && npm run build:web)
+        - mkdir -p website/dist/app && cp -R parle/dist-web/. website/dist/app/
+  artifacts:
+    baseDirectory: website/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - website/node_modules/**/*
+      - parle/node_modules/**/*
+customHeaders:
+  - pattern: '**/*'
+    headers:
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin
+  - pattern: '**/*.html'
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, must-revalidate
+  - pattern: '**/assets/*'
+    headers:
+      - key: Cache-Control
+        value: public, max-age=31536000, immutable

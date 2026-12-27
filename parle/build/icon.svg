@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#2158E2" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="28%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="barWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+    <linearGradient id="barYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#FACC15" />
+    </linearGradient>
+    <linearGradient id="barPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBCFE8" />
+      <stop offset="50%" stop-color="#F472B6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#0F172A" flood-opacity="0.28" />
+    </filter>
+    <filter id="barShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E3A8A" flood-opacity="0.32" />
+    </filter>
+  </defs>
+
+  <!-- Rounded square macOS-proportioned app icon tile -->
+  <rect x="72" y="72" width="880" height="880" rx="200" ry="200" fill="url(#bgGrad)" filter="url(#cardShadow)" />
+  <rect x="72" y="72" width="880" height="880" rx="200" ry="200" fill="url(#topGlow)" />
+  <rect x="76" y="76" width="872" height="872" rx="196" ry="196" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="6" />
+
+  <!-- Subtle inner acoustic ring accent -->
+  <circle cx="512" cy="512" r="320" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="18" />
+
+  <!-- Crisp white / yellow / pink tricolor waveform bars -->
+  <g filter="url(#barShadow)">
+    <!-- Bar 1 (white, short left) -->
+    <rect x="218" y="424" width="88" height="176" rx="44" ry="44" fill="url(#barWhite)" opacity="0.92" />
+    <!-- Bar 2 (white, tall mid-left) -->
+    <rect x="342" y="308" width="88" height="408" rx="44" ry="44" fill="url(#barWhite)" />
+    <!-- Bar 3 (yellow, tallest center) -->
+    <rect x="468" y="236" width="88" height="552" rx="44" ry="44" fill="url(#barYellow)" />
+    <!-- Bar 4 (pink, tall mid-right) -->
+    <rect x="594" y="324" width="88" height="376" rx="44" ry="44" fill="url(#barPink)" />
+    <!-- Bar 5 (pink, short right) -->
+    <rect x="718" y="424" width="88" height="176" rx="44" ry="44" fill="url(#barPink)" opacity="0.94" />
+  </g>
+</svg>

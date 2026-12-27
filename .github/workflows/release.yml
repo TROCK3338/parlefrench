@@ -1,0 +1,62 @@
+name: Release ParleFrench
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: mac
+            build_cmd: npx electron-builder --mac --publish always
+          - os: windows-latest
+            platform: win
+            build_cmd: npx electron-builder --win --publish always
+          - os: ubuntu-latest
+            platform: linux
+            build_cmd: npx electron-builder --linux --publish always
+
+    defaults:
+      run:
+        working-directory: parle
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: parle/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build Electron bundles
+        run: npm run build
+
+      - name: Package & publish installers to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # To enable Apple code signing & notarization later, configure
+          # CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD,
+          # and APPLE_TEAM_ID as GitHub Actions secrets and remove `identity: null`
+          # from parle/electron-builder.yml.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: ${{ matrix.build_cmd }}
