@@ -5,15 +5,12 @@ frontend:
       commands:
         - if command -v nvm >/dev/null 2>&1; then nvm install 22 && nvm use 22; fi
         - node -v
-        - (cd website && npm ci --no-audit --no-fund)
-        - (cd parle && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --no-audit --no-fund)
+        - npm install
     build:
       commands:
-        - (cd website && npm run build)
-        - (cd parle && npm run build:web)
-        - mkdir -p website/dist/app && cp -R parle/dist-web/. website/dist/app/
+        - npm run build
   artifacts:
-    baseDirectory: website/dist
+    baseDirectory: dist
     files:
       - '**/*'
   cache:

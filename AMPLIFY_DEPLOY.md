@@ -16,7 +16,7 @@ The root [`amplify.yml`](./amplify.yml) automatically builds and bundles both ap
    - **Branch:** `main`
 3. On the **App settings** step:
    - Amplify automatically detects the root `amplify.yml` build spec.
-   - Verify the build spec shows `website/dist` as `baseDirectory`.
+   - Verify the build spec shows `dist` as `baseDirectory`.
    - *(Optional)* Under **Advanced settings** → **Build image settings**, ensure Node.js **22** is available (the `preBuild` phase in `amplify.yml` also activates Node 22 via `nvm` when present).
 4. Click **Save and deploy**.
 5. Once the build completes, open the default `*.amplifyapp.com` URL and verify:
